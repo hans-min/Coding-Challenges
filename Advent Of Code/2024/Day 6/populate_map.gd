@@ -1,12 +1,12 @@
-extends TileMap
+extends TileMapLayer
 
-var guard_position = Vector2i()
-var guard_direction = Vector2i()
-var distance_walked: int = 1
+var guard_position := Vector2i()
+var guard_direction := Vector2i()
+var distance_walked := 1
 
 func _ready():
 	print("Map running")
-	var input_map = get_map_input()
+	var input_map := get_map_input()
 	for y in range(input_map.size()):
 		for x in range(input_map[y].length()):
 			var source_id: int = 0
@@ -19,7 +19,7 @@ func _ready():
 					guard_position = Vector2i(x, y)
 					source_id = 2
 					get_guard_initial_direction(input_map[y][x])
-			set_cell(0, Vector2i(x,y), source_id, Vector2i(0,0))
+			set_cell(Vector2i(x,y), source_id, Vector2i(0,0))
 
 func get_map_input() -> Array[String]:
 	var input: Array[String] = []
@@ -30,7 +30,6 @@ func get_map_input() -> Array[String]:
 			input.append(line)
 	file.close()
 	return input
-
 
 func get_guard_initial_direction(input: String):
 	match input:
@@ -44,22 +43,22 @@ func get_guard_initial_direction(input: String):
 			guard_direction = Vector2i(0, 1)  # Down
 
 func move_guard():
-	var new_guard_position = guard_direction + guard_position
-	if get_cell_source_id(0, new_guard_position) == 1:
+	var new_guard_position: Vector2i = guard_direction + guard_position
+	if get_cell_source_id(new_guard_position) == 1:
 		# Turn right if meet obstacle
 		guard_direction = Vector2i(-guard_direction.y, guard_direction.x)
-	elif get_cell_source_id(0, new_guard_position) == -1:
+	elif get_cell_source_id(new_guard_position) == -1:
 		print("game end")
 		print(distance_walked)
 		await get_tree().create_timer(0.1).timeout
 		get_tree().quit()
 	else:
-		if get_cell_source_id(0, new_guard_position) == 0:
+		if get_cell_source_id(new_guard_position) == 0:
 			# if it's a new empty cell that the guard haven't pass by, distance += 1
 			distance_walked += 1
 		guard_position = new_guard_position
-		set_cell(0, guard_position, 2, Vector2i(0,0))
+		set_cell(guard_position, 2, Vector2i(0,0))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	move_guard()

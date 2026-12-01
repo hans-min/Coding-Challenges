@@ -24,11 +24,11 @@ sources/2 = SubResource("TileSetAtlasSource_yqebb")
 
 [node name="Node2D" type="Node2D"]
 
-[node name="TileMap" type="TileMap" parent="."]
-tile_set = SubResource("TileSet_4hw6b")
-format = 2
-script = ExtResource("5_p5kg4")
-
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 zoom = Vector2(0.3, 0.3)
+
+[node name="Layer0" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_set = SubResource("TileSet_4hw6b")
+script = ExtResource("5_p5kg4")
